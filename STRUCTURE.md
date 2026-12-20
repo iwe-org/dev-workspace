@@ -24,7 +24,6 @@ data/              # the graph
   <hub>.md + <hub>/  # plans, features, bugs, spec, architecture, concept,
                      # releases, backlog, someday, learnings
                      # (+ milestone.md)
-    releases/metrics.csv  # one row of numbers per release, drawn by a chart
   plans-archive.md   # closed plans: done by month, and cancelled
   bugs-archive.md    # closed bugs: fixed, and cancelled
 ```

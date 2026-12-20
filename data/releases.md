@@ -12,10 +12,9 @@ generated:
 *One page per shipped version in `releases/<version>.md`, newest first, each
 aggregating its features and fixes as inclusion links. `releases/unreleased.md`
 accumulates work as it ships; cutting a release renames it to the version number
-and starts a fresh accumulator (the ship skill does this). The first chart
-counts the links under each page's `## Added`, `## Changed` and `## Fixed`; the
-second chart joins `releases/metrics.csv`, one row per version, to the releases.
-Both place the versions side by side in release order.*
+and starts a fresh accumulator (the ship skill does this). The chart
+counts the links under each page's `## Added`, `## Changed` and `## Fixed`,
+placing the versions side by side in release order.*
 
 ``` chart
 title: Items per release
@@ -67,36 +66,6 @@ layer:
     encoding:
       y: {field: total, type: quantitative}
       text: {field: total}
-```
-
-``` chart
-title: Tests and suite time per release
-height: 180
-datasets:
-  metrics: {url: releases/metrics.csv}
-  releases: {query: {filter: {type: release, stage: released}, project: {version: 1, date: 1}}}
-data: {name: metrics}
-transform:
-  - lookup: version
-    from: {data: {name: releases}, key: version, fields: [date]}
-  - filter: "datum.date != null"
-  - calculate: "toDate(datum.date)"
-    as: shipped
-encoding:
-  x: {field: version, type: ordinal, sort: {field: shipped, op: min}, title: null, axis: {labelAngle: 0}}
-layer:
-  - mark: {type: bar, color: "#0090ff", opacity: 0.5, cornerRadiusEnd: 2, tooltip: true}
-    encoding:
-      y: {field: tests, type: quantitative, title: Tests}
-      tooltip:
-        - {field: version, title: Version}
-        - {field: shipped, type: temporal, title: Released, format: "%b %-d, %Y"}
-        - {field: tests, title: Tests}
-        - {field: suite_seconds, title: Suite seconds}
-  - mark: {type: line, point: true, color: "#f76b15"}
-    encoding:
-      y: {field: suite_seconds, type: quantitative, title: Suite seconds}
-resolve: {scale: {y: independent}}
 ```
 
 [Unreleased](releases/unreleased.md)

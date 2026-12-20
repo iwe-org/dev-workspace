@@ -91,8 +91,6 @@ describe the old behavior.
      (`iwe find --references data/releases/<X.Y.Z> -f keys`) and point any such
      link back at `releases/unreleased.md`; a bug's `## Fix` that says where the
      fix shipped is right as it is, once its wording names the version.
-   - If the user gives the release's test count and suite time, add a row
-     for the version to `data/releases/metrics.csv`; never estimate them.
 7. **Log it.** Append a bullet to `data/log.md` under a `## YYYY-MM-DD` group
    for today (create the group if it isn't there, newest group first), one line
    per state change, each linking the document it describes —

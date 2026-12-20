@@ -260,15 +260,12 @@ link; the document itself never moves.
 ## Charts — ```` ``` chart ```` blocks
 
 The hubs draw live charts from the frontmatter above. A chart block is one
-Vega-Lite spec written in YAML, and every `data` in it is a query or a file:
+Vega-Lite spec written in YAML, and every `data` in it is a query:
 
 - `{query: {filter, project, sort, limit}}` — the same filter language as
   `iwe find --filter` (`$exists`, `$in`, `$size`, `$gte`, …). Each row is the
   document `key` plus the projected fields; `$title` and `$content` project the
   title and the body.
-- `{url: releases/metrics.csv}` — a CSV, TSV, JSON or JSONL file beside the
-  docs, resolved from the document's folder. A `lookup` transform joins its rows
-  to a query's.
 - `{name: <dataset>}` — an entry of the spec's top-level `datasets`, for data
   two panels share.
 
@@ -284,16 +281,12 @@ links, so moving a link never changes a number. What each hub draws:
 | `data/plans-archive.md` | plans shipped per month                                                                                                                    |
 | `data/backlog.md`       | tasks by `stage` and `priority`; tasks added per month                                                                                     |
 | `data/features.md`      | features by `stage`                                                                                                                        |
-| `data/releases.md`      | items per release, counted from each page's `## Added`, `## Changed` and `## Fixed`; tests and suite time from `data/releases/metrics.csv` |
+| `data/releases.md`      | items per release, counted from each page's `## Added`, `## Changed` and `## Fixed`                                                        |
 | `data/learnings.md`     | learnings per month by `kind`                                                                                                              |
 | `data/milestone.md`     | each milestone's plans by stage, from the `milestone-<slug>` tags                                                                          |
 
 When you add a field or an enum value that a chart groups by, update the chart's
 `sort` and color `domain` lists in the same change.
-
-`data/releases/metrics.csv` has one row per released version (`version`,
-`tests`, `suite_seconds`, `app_mb`); its `version` column joins to the release
-pages' `version` field.
 
 ## Display sidecars — `.iwe/schemas/<name>.ui.yaml`
 

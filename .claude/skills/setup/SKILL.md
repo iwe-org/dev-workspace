@@ -69,8 +69,6 @@ what the code can't answer. Every future session reads what you write here.
      The file needs at least one dated group to stay valid.
    - `data/plans-archive.md` — delete the `### YYYY-MM` headings under
      `## Done`; they are the months the example plans shipped in.
-   - `data/releases/metrics.csv` — cut it down to its header line; its rows
-     describe the example releases.
    - `AGENTS.md` — delete the **Example docs** paragraph under Conventions.
    - `SCHEMA.md` — delete the paragraph that begins "The examples below
      describe one fictional product".

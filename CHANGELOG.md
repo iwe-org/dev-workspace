@@ -6,6 +6,17 @@ All notable changes to this template are documented here. The format is based on
 This is a template you clone, so the entries below double as migration notes: if
 you cloned an earlier copy, they tell you what to change in your own workspace.
 
+## [Unreleased]
+
+### Removed
+
+- `data/releases/metrics.csv` and the "Tests and suite time per release" chart
+  on `data/releases.md` that read it. A published iWe site carries only the
+  notes, so a chart over a data file showed as an empty box there; every chart
+  now reads the documents. If you cloned an earlier copy, delete the file and
+  that chart block, and drop the `metrics.csv` steps from the setup and ship
+  skills.
+
 ## [1.4.0] - 2026-11-13
 
 An audit of the template as the iWe app installs it: into an empty folder, with
